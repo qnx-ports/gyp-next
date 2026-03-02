@@ -12,7 +12,7 @@ import gyp
 fixture_dir = os.path.join(os.path.dirname(__file__), "fixtures")
 gyp_file = os.path.join(os.path.dirname(__file__), "fixtures/integration.gyp")
 
-supported_sysnames = {"darwin", "linux"}
+supported_sysnames = {"darwin", "linux", "qnx"}
 sysname = os.uname().sysname.lower()
 expected_dir = os.path.join(fixture_dir, f"expected-{sysname}")
 

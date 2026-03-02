@@ -506,6 +506,8 @@ def GetFlavorByPlatform():
         return "zos"
     if sys.platform == "os400":
         return "os400"
+    if sys.platform.startswith("qnx"):
+        return "qnx"
 
     return "linux"
 

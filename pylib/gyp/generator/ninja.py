@@ -2125,6 +2125,18 @@ def GetDefaultConcurrentLinks():
             return max(1, avail_bytes // (4 * (2**30)))  # total / 4GB
         except subprocess.CalledProcessError:
             return 1
+    elif sys.platform.startswith("qnx"):
+        import resource
+        with open(f"/proc/vm/stats") as vm_stats:
+            page_count_re = re.compile(r"^page_count=\s*(0x\d*)")
+            for line in vm_stats:
+                match = page_count_re.match(line)
+                if not match:
+                    continue
+                total = int(match.group(1),16) * resource.getpagesize()
+                # 4GB per ld process allows for some more bloat.
+                return max(1, total // (4 * (2**30)))
+        return 1
     else:
         # TODO(scottmg): Implement this for other platforms.
         return 1
